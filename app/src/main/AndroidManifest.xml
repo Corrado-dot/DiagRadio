@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.webradio.diag">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@drawable/ic_diag"
+        android:label="Diag Volante"
+        android:theme="@style/AppTheme">
+
+        <activity
+            android:name=".DiagActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:configChanges="orientation|screenSize|keyboardHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- MediaBrowserService per intercettare comandi standard -->
+        <service
+            android:name=".DiagMediaService"
+            android:exported="true"
+            android:foregroundServiceType="mediaPlayback">
+            <intent-filter>
+                <action android:name="android.media.browse.MediaBrowserService" />
+            </intent-filter>
+        </service>
+
+        <!-- Receiver per MEDIA_BUTTON broadcast standard -->
+        <receiver
+            android:name="androidx.media.session.MediaButtonReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MEDIA_BUTTON" />
+            </intent-filter>
+        </receiver>
+
+        <!--
+            Receiver per broadcast proprietari delle autoradio cinesi.
+            Ogni produttore usa nomi diversi, li intercettiamo tutti.
+        -->
+        <receiver
+            android:name=".KeyBroadcastReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MEDIA_BUTTON" />
+                <!-- Autoradio cinesi generiche -->
+                <action android:name="com.canbus.key" />
+                <action android:name="com.canbus.KEYEVENT" />
+                <action android:name="com.Car.KEYEVENT" />
+                <action android:name="com.car.canbus.keyevent" />
+                <action android:name="android.car.intent.action.KEY_EVENT" />
+                <action android:name="com.sztogether.carmachine.ACTION_SEND" />
+                <action android:name="com.android.MTCnavi.MCU_KEY" />
+                <action android:name="net.easyconn.action.KEY" />
+                <action android:name="com.mtc.keyevent" />
+                <action android:name="com.microntek.canbusdirect" />
+                <action android:name="com.microntek.canbus.report" />
+                <action android:name="com.joying.signal" />
+                <action android:name="com.syu.canbus.key" />
+                <action android:name="com.wits.pms.action.KEY_EVENT" />
+                <action android:name="com.roadrover.services.keyevent" />
+                <action android:name="com.hwanma.key" />
+                <action android:name="com.xtrons.canbus.KEY" />
+                <action android:name="com.ys.canbus.key" />
+                <action android:name="com.zqc.canbus.key" />
+                <action android:name="com.android.car.media.KEY" />
+                <action android:name="com.topway.canbus.KEY_EVENT" />
+                <action android:name="com.klyde.canbus.key" />
+                <action android:name="com.asvp.canbus.key" />
+                <action android:name="android.car.input.KEY_EVENT" />
+            </intent-filter>
+        </receiver>
+
+    </application>
+</manifest>
